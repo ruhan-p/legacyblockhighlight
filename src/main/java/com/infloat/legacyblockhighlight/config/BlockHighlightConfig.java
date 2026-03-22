@@ -15,12 +15,18 @@ public class BlockHighlightConfig {
         return new File(FabricLoader.getInstance().getConfigDir().toFile(), "legacyblockhighlight.json");
     }
 
+    // Global toggle
+    public boolean enabled = true;
+
     // Outline
     public float outlineRed = 0.0f;
     public float outlineGreen = 0.0f;
     public float outlineBlue = 0.0f;
     public float outlineAlpha = 1.0f;
     public float outlineThickness = 2.0f;
+
+    // Visibility
+    public boolean xray = true;
 
     // Fill
     public boolean fillEnabled = true;

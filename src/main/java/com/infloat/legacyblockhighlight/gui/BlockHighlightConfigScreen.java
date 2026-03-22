@@ -13,7 +13,10 @@ import java.util.List;
 public class BlockHighlightConfigScreen extends Screen {
 
     private static final int LABEL_COLOR = 0xFFFFFF;
-    private static final int SECTION_COLOR = 0xFFCC44;
+    private static final int RED_COLOR = 0xFF0000;
+    private static final int GREEN_COLOR = 0x00FF00;
+    private static final int BLUE_COLOR = 0x0000FF;
+
 
     private final Screen parent;
 
@@ -25,6 +28,8 @@ public class BlockHighlightConfigScreen extends Screen {
     private TextFieldWidget fillR, fillG, fillB, fillA;
     private ButtonWidget fillToggleBtn;
     private ButtonWidget fillModeBtn;
+    private ButtonWidget xrayBtn;
+    private ButtonWidget enabledBtn;
 
     private final List<TextFieldWidget> textFields = new ArrayList<>();
     private int nextFieldId = 100;
@@ -33,6 +38,8 @@ public class BlockHighlightConfigScreen extends Screen {
     private static final int BTN_FILL_TOGGLE = 0;
     private static final int BTN_FILL_MODE   = 1;
     private static final int BTN_DONE        = 2;
+    private static final int BTN_XRAY        = 3;
+    private static final int BTN_ENABLED     = 4;
 
     public BlockHighlightConfigScreen(Screen parent) {
         this.parent = parent;
@@ -47,7 +54,7 @@ public class BlockHighlightConfigScreen extends Screen {
         int cx = this.width / 2;
 
         int ox = cx - 155;
-        int oy = 40;
+        int oy = 60;
 
         // R G B A
         outlineR = addField(ox,       oy, 30, toInt(cfg.outlineRed));
@@ -55,10 +62,10 @@ public class BlockHighlightConfigScreen extends Screen {
         outlineB = addField(ox + 72,  oy, 30, toInt(cfg.outlineBlue));
         outlineA = addField(ox + 108, oy, 30, toInt(cfg.outlineAlpha));
 
-        outlineThickness = addField(ox, oy + 28, 60, cfg.outlineThickness);
+        outlineThickness = addField(ox + 60, 88, 60, cfg.outlineThickness);
 
         int fx = cx + 5;
-        int fy = 40;
+        int fy = 60;
 
         fillR = addField(fx,       fy, 30, toInt(cfg.fillRed));
         fillG = addField(fx + 36,  fy, 30, toInt(cfg.fillGreen));
@@ -72,6 +79,14 @@ public class BlockHighlightConfigScreen extends Screen {
         fillModeBtn = new ButtonWidget(BTN_FILL_MODE, fx + 80, fy + 28, 75, 20,
                 "Mode: " + cfg.fillMode.name());
         buttons.add(fillModeBtn);
+
+        xrayBtn = new ButtonWidget(BTN_XRAY, fx, fy + 54, 155, 20,
+                "Outline Through Blocks: " + (cfg.xray ? "ON" : "OFF"));
+        buttons.add(xrayBtn);
+
+        enabledBtn = new ButtonWidget(BTN_ENABLED, cx - 77, this.height - 52, 154, 20,
+                "Mod: " + (cfg.enabled ? "ENABLED" : "DISABLED"));
+        buttons.add(enabledBtn);
 
         buttons.add(new ButtonWidget(BTN_DONE, cx - 50, this.height - 28, 100, 20, "Done"));
     }
@@ -104,6 +119,14 @@ public class BlockHighlightConfigScreen extends Screen {
                 cfg.fillMode = (cfg.fillMode == FillMode.VOLUME) ? FillMode.SURFACE : FillMode.VOLUME;
                 fillModeBtn.message = "Mode: " + cfg.fillMode.name();
                 break;
+            case BTN_XRAY:
+                cfg.xray = !cfg.xray;
+                xrayBtn.message = "Outline Through Blocks: " + (cfg.xray ? "ON" : "OFF");
+                break;
+            case BTN_ENABLED:
+                cfg.enabled = !cfg.enabled;
+                enabledBtn.message = "Mod: " + (cfg.enabled ? "ENABLED" : "DISABLED");
+                break;
             case BTN_DONE:
                 applyAndSave();
                 this.client.setScreen(parent);
@@ -134,17 +157,17 @@ public class BlockHighlightConfigScreen extends Screen {
         int cx = this.width / 2;
 
         this.drawCenteredString(this.textRenderer, "Block Highlight Config", cx, 14, LABEL_COLOR);
-        this.textRenderer.draw( "── Outline ──", cx - 155, 28, SECTION_COLOR);
-        this.textRenderer.draw( "R", cx - 155, 30, LABEL_COLOR);
-        this.textRenderer.draw( "G", cx - 119, 30, LABEL_COLOR);
-        this.textRenderer.draw( "B", cx - 83,  30, LABEL_COLOR);
-        this.textRenderer.draw( "A", cx - 47,  30, LABEL_COLOR);
-        this.textRenderer.draw( "Thickness:", cx - 155, 58, LABEL_COLOR);
-        this.textRenderer.draw( "── Fill ──", cx + 5, 28, SECTION_COLOR);
-        this.textRenderer.draw( "R", cx + 5,  30, LABEL_COLOR);
-        this.textRenderer.draw( "G", cx + 41, 30, LABEL_COLOR);
-        this.textRenderer.draw( "B", cx + 77, 30, LABEL_COLOR);
-        this.textRenderer.draw( "A", cx + 113, 30, LABEL_COLOR);
+        this.textRenderer.draw( "── Outline ──", cx - 155, 36, LABEL_COLOR);
+        this.textRenderer.draw( "R", cx - 155, 50, RED_COLOR);
+        this.textRenderer.draw( "G", cx - 119, 50, GREEN_COLOR);
+        this.textRenderer.draw( "B", cx - 83,  50, BLUE_COLOR);
+        this.textRenderer.draw( "A", cx - 47,  50, LABEL_COLOR);
+        this.textRenderer.draw( "Thickness:", cx - 155, 94, LABEL_COLOR);
+        this.textRenderer.draw( "── Fill ──", cx + 5, 36, LABEL_COLOR);
+        this.textRenderer.draw( "R", cx + 5,  50, RED_COLOR);
+        this.textRenderer.draw( "G", cx + 41, 50, BLUE_COLOR);
+        this.textRenderer.draw( "B", cx + 77, 50, GREEN_COLOR);
+        this.textRenderer.draw( "A", cx + 113, 50, LABEL_COLOR);
 
         for (TextFieldWidget field : textFields) {
             field.render();

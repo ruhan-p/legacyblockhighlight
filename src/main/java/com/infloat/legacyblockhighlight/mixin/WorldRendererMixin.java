@@ -1,6 +1,7 @@
 package com.infloat.legacyblockhighlight.mixin;
 
 import com.infloat.legacyblockhighlight.BlockHighlightRenderer;
+import com.infloat.legacyblockhighlight.LegacyBlockHighlightMod;
 import net.minecraft.client.render.WorldRenderer;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.util.hit.BlockHitResult;
@@ -19,6 +20,7 @@ public class WorldRendererMixin {
     )
     private void onDrawBlockOutline(PlayerEntity player, BlockHitResult hit, int mode, float tickDelta, CallbackInfo ci) {
         if (mode != 0) return;
+        if (!LegacyBlockHighlightMod.CONFIG.enabled) return;
         ci.cancel();
         BlockHighlightRenderer.render(hit, tickDelta);
     }

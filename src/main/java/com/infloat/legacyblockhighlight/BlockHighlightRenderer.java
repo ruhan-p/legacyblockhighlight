@@ -6,6 +6,7 @@ import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.render.BufferBuilder;
 import net.minecraft.client.render.Tessellator;
 import net.minecraft.client.render.VertexFormats;
+import net.minecraft.block.Block;
 import net.minecraft.block.Blocks;
 import net.minecraft.entity.Entity;
 import net.minecraft.util.hit.BlockHitResult;
@@ -22,8 +23,9 @@ public class BlockHighlightRenderer {
 
         BlockPos pos = hit.getBlockPos();
 
-        // Skip air blocks
-        if (client.world.getBlockState(pos).getBlock() == Blocks.AIR) return;
+        // Skip blocks
+        Block block = client.world.getBlockState(pos).getBlock();
+        if (block == Blocks.AIR || block == Blocks.WATER || block == Blocks.LAVA) return;
 
         Entity camera = client.player;
         double cx = camera.prevX + (camera.x - camera.prevX) * tickDelta;
@@ -31,12 +33,12 @@ public class BlockHighlightRenderer {
         double cz = camera.prevZ + (camera.z - camera.prevZ) * tickDelta;
 
         Box box = new Box(
-                pos.getX() - cx - 0.002,
-                pos.getY() - cy - 0.002,
-                pos.getZ() - cz - 0.002,
-                pos.getX() - cx + 1.002,
-                pos.getY() - cy + 1.002,
-                pos.getZ() - cz + 1.002
+                pos.getX() - cx - 0.0001,
+                pos.getY() - cy - 0.0001,
+                pos.getZ() - cz - 0.0001,
+                pos.getX() - cx + 1.0001,
+                pos.getY() - cy + 1.0001,
+                pos.getZ() - cz + 1.0001
         );
 
         BlockHighlightConfig cfg = LegacyBlockHighlightMod.CONFIG;
@@ -46,7 +48,11 @@ public class BlockHighlightRenderer {
         GL11.glBlendFunc(GL11.GL_SRC_ALPHA, GL11.GL_ONE_MINUS_SRC_ALPHA);
         GL11.glDisable(GL11.GL_TEXTURE_2D);
         GL11.glDisable(GL11.GL_CULL_FACE);
-        GL11.glDisable(GL11.GL_DEPTH_TEST);
+        if (cfg.xray) {
+            GL11.glDisable(GL11.GL_DEPTH_TEST);
+        } else {
+            GL11.glEnable(GL11.GL_DEPTH_TEST);
+        }
         GL11.glDepthMask(false);
 
         if (cfg.fillEnabled) {
@@ -63,6 +69,8 @@ public class BlockHighlightRenderer {
     }
 
     private static void renderOutline(Box b, float r, float g, float bl, float a, float thickness) {
+        GL11.glEnable(GL11.GL_LINE_SMOOTH);
+        GL11.glHint(GL11.GL_LINE_SMOOTH_HINT, GL11.GL_NICEST);
         GL11.glLineWidth(thickness);
         Tessellator tess = Tessellator.getInstance();
         BufferBuilder buf = tess.getBuffer();
