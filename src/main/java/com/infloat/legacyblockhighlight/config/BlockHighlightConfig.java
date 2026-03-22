@@ -24,6 +24,7 @@ public class BlockHighlightConfig {
     public float outlineBlue = 0.0f;
     public float outlineAlpha = 1.0f;
     public float outlineThickness = 2.0f;
+    public boolean rainbowOutline = false;
 
     // Visibility
     public boolean xray = true;

@@ -30,6 +30,7 @@ public class BlockHighlightConfigScreen extends Screen {
     private ButtonWidget fillModeBtn;
     private ButtonWidget xrayBtn;
     private ButtonWidget enabledBtn;
+    private ButtonWidget rainbowBtn;
 
     private final List<TextFieldWidget> textFields = new ArrayList<>();
     private int nextFieldId = 100;
@@ -40,6 +41,7 @@ public class BlockHighlightConfigScreen extends Screen {
     private static final int BTN_DONE        = 2;
     private static final int BTN_XRAY        = 3;
     private static final int BTN_ENABLED     = 4;
+    private static final int BTN_RAINBOW     = 5;
 
     public BlockHighlightConfigScreen(Screen parent) {
         this.parent = parent;
@@ -84,6 +86,10 @@ public class BlockHighlightConfigScreen extends Screen {
                 "Outline Through Blocks: " + (cfg.xray ? "ON" : "OFF"));
         buttons.add(xrayBtn);
 
+        rainbowBtn = new ButtonWidget(BTN_RAINBOW, ox, oy + 54, 155, 20,
+                "Chromatic: " + (cfg.rainbowOutline ? "ON" : "OFF"));
+        buttons.add(rainbowBtn);
+
         enabledBtn = new ButtonWidget(BTN_ENABLED, cx - 77, this.height - 52, 154, 20,
                 "Mod: " + (cfg.enabled ? "ENABLED" : "DISABLED"));
         buttons.add(enabledBtn);
@@ -123,6 +129,10 @@ public class BlockHighlightConfigScreen extends Screen {
                 cfg.xray = !cfg.xray;
                 xrayBtn.message = "Outline Through Blocks: " + (cfg.xray ? "ON" : "OFF");
                 break;
+            case BTN_RAINBOW:
+                cfg.rainbowOutline = !cfg.rainbowOutline;
+                rainbowBtn.message = "Chromatic: " + (cfg.rainbowOutline ? "ON" : "OFF");
+                break;
             case BTN_ENABLED:
                 cfg.enabled = !cfg.enabled;
                 enabledBtn.message = "Mod: " + (cfg.enabled ? "ENABLED" : "DISABLED");
@@ -161,13 +171,13 @@ public class BlockHighlightConfigScreen extends Screen {
         this.textRenderer.draw( "R", cx - 155, 50, RED_COLOR);
         this.textRenderer.draw( "G", cx - 119, 50, GREEN_COLOR);
         this.textRenderer.draw( "B", cx - 83,  50, BLUE_COLOR);
-        this.textRenderer.draw( "A", cx - 47,  50, LABEL_COLOR);
+        this.textRenderer.draw( "Opacity", cx - 47,  50, LABEL_COLOR);
         this.textRenderer.draw( "Thickness:", cx - 155, 94, LABEL_COLOR);
         this.textRenderer.draw( "── Fill ──", cx + 5, 36, LABEL_COLOR);
         this.textRenderer.draw( "R", cx + 5,  50, RED_COLOR);
         this.textRenderer.draw( "G", cx + 41, 50, BLUE_COLOR);
         this.textRenderer.draw( "B", cx + 77, 50, GREEN_COLOR);
-        this.textRenderer.draw( "A", cx + 113, 50, LABEL_COLOR);
+        this.textRenderer.draw( "Opacity", cx + 113, 50, LABEL_COLOR);
 
         for (TextFieldWidget field : textFields) {
             field.render();

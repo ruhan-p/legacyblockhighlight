@@ -63,7 +63,13 @@ public class BlockHighlightRenderer {
             }
         }
 
-        renderOutline(box, cfg.outlineRed, cfg.outlineGreen, cfg.outlineBlue, cfg.outlineAlpha, cfg.outlineThickness);
+        float or = cfg.outlineRed, og = cfg.outlineGreen, ob = cfg.outlineBlue;
+        if (cfg.rainbowOutline) {
+            float hue = (System.currentTimeMillis() % 5000) / 5000f;
+            float[] rgb = hueToRgb(hue);
+            or = rgb[0]; og = rgb[1]; ob = rgb[2];
+        }
+        renderOutline(box, or, og, ob, cfg.outlineAlpha, cfg.outlineThickness);
 
         GL11.glPopAttrib();
     }
@@ -118,6 +124,19 @@ public class BlockHighlightRenderer {
         buf.vertex(b.minX, b.maxY, b.maxZ).color(ri, gi, bii, ai).next();
 
         tess.draw();
+    }
+
+    private static float[] hueToRgb(float h) {
+        int i = (int)(h * 6);
+        float f = h * 6 - i;
+        switch (i % 6) {
+            case 0: return new float[]{1,     f,     0    };
+            case 1: return new float[]{1 - f, 1,     0    };
+            case 2: return new float[]{0,     1,     f    };
+            case 3: return new float[]{0,     1 - f, 1    };
+            case 4: return new float[]{f,     0,     1    };
+            default: return new float[]{1,    0,     1 - f};
+        }
     }
 
     private static void renderVolumeFill(Box b, float r, float g, float bl, float a) {
