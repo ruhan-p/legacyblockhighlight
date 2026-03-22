@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "id": "legacyblockhighlight",
+  "version": "${version}",
+  "name": "Legacy Block Highlight",
+  "description": "Allows the user to customize the block highlight, including the outline and fill color",
+  "authors": [
+    "infloat"
+  ],
+  "contact": {
+    "homepage": "https://legacyfabric.net/",
+    "sources": "https://github.com/Legacy-Fabric/fabric-example-mod"
+  },
+  "license": "CC0-1.0",
+  "icon": "assets/legacyblockhighlight/icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "main": [
+      "com.infloat.legacyblockhighlight.LegacyBlockHighlightMod"
+    ]
+  },
+  "mixins": [
+    "legacyblockhighlight.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "1.8.9",
+    "legacy-fabric-api": "*"
+  }
+}
