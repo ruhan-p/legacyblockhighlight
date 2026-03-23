@@ -23,22 +23,22 @@ public class BlockHighlightConfig {
     public float outlineGreen = 0.0f;
     public float outlineBlue = 0.0f;
     public float outlineAlpha = 1.0f;
-    public float outlineThickness = 2.0f;
+    public float outlineThickness = 1.0f;
     public boolean rainbowOutline = false;
 
     // Visibility
-    public boolean xray = true;
+    public boolean otb = false;
 
     // Fill
-    public boolean fillEnabled = true;
+    public boolean fillEnabled = false;
     public FillMode fillMode = FillMode.VOLUME;
-    public float fillRed = 1.0f;
-    public float fillGreen = 1.0f;
-    public float fillBlue = 1.0f;
-    public float fillAlpha = 0.3f;
+    public float fillRed = 0.0f;
+    public float fillGreen = 0.0f;
+    public float fillBlue = 0.0f;
+    public float fillAlpha = 0.5f;
 
     public enum FillMode {
-        VOLUME, SURFACE
+        VOLUME, FACE
     }
 
     public static BlockHighlightConfig load() {

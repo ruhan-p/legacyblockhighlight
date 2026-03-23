@@ -28,7 +28,7 @@ public class BlockHighlightConfigScreen extends Screen {
     private TextFieldWidget fillR, fillG, fillB, fillA;
     private ButtonWidget fillToggleBtn;
     private ButtonWidget fillModeBtn;
-    private ButtonWidget xrayBtn;
+    private ButtonWidget otbBtn;
     private ButtonWidget enabledBtn;
     private ButtonWidget rainbowBtn;
 
@@ -39,7 +39,7 @@ public class BlockHighlightConfigScreen extends Screen {
     private static final int BTN_FILL_TOGGLE = 0;
     private static final int BTN_FILL_MODE   = 1;
     private static final int BTN_DONE        = 2;
-    private static final int BTN_XRAY        = 3;
+    private static final int BTN_OTB         = 3;
     private static final int BTN_ENABLED     = 4;
     private static final int BTN_RAINBOW     = 5;
 
@@ -82,9 +82,9 @@ public class BlockHighlightConfigScreen extends Screen {
                 "Mode: " + cfg.fillMode.name());
         buttons.add(fillModeBtn);
 
-        xrayBtn = new ButtonWidget(BTN_XRAY, fx, fy + 54, 155, 20,
-                "Outline Through Blocks: " + (cfg.xray ? "ON" : "OFF"));
-        buttons.add(xrayBtn);
+        otbBtn = new ButtonWidget(BTN_OTB, fx, fy + 54, 155, 20,
+                "Outline Through Blocks: " + (cfg.otb ? "ON" : "OFF"));
+        buttons.add(otbBtn);
 
         rainbowBtn = new ButtonWidget(BTN_RAINBOW, ox, oy + 54, 155, 20,
                 "Chromatic: " + (cfg.rainbowOutline ? "ON" : "OFF"));
@@ -122,12 +122,12 @@ public class BlockHighlightConfigScreen extends Screen {
                 fillToggleBtn.message = "Fill: " + (cfg.fillEnabled ? "ON" : "OFF");
                 break;
             case BTN_FILL_MODE:
-                cfg.fillMode = (cfg.fillMode == FillMode.VOLUME) ? FillMode.SURFACE : FillMode.VOLUME;
+                cfg.fillMode = (cfg.fillMode == FillMode.VOLUME) ? FillMode.FACE : FillMode.VOLUME;
                 fillModeBtn.message = "Mode: " + cfg.fillMode.name();
                 break;
-            case BTN_XRAY:
-                cfg.xray = !cfg.xray;
-                xrayBtn.message = "Outline Through Blocks: " + (cfg.xray ? "ON" : "OFF");
+            case BTN_OTB:
+                cfg.otb = !cfg.otb;
+                otbBtn.message = "Outline Through Blocks: " + (cfg.otb ? "ON" : "OFF");
                 break;
             case BTN_RAINBOW:
                 cfg.rainbowOutline = !cfg.rainbowOutline;
@@ -167,13 +167,13 @@ public class BlockHighlightConfigScreen extends Screen {
         int cx = this.width / 2;
 
         this.drawCenteredString(this.textRenderer, "Block Highlight Config", cx, 14, LABEL_COLOR);
-        this.textRenderer.draw( "── Outline ──", cx - 155, 36, LABEL_COLOR);
+        this.textRenderer.draw( "Outline", cx - 155, 36, LABEL_COLOR);
         this.textRenderer.draw( "R", cx - 155, 50, RED_COLOR);
         this.textRenderer.draw( "G", cx - 119, 50, GREEN_COLOR);
         this.textRenderer.draw( "B", cx - 83,  50, BLUE_COLOR);
         this.textRenderer.draw( "Opacity", cx - 47,  50, LABEL_COLOR);
         this.textRenderer.draw( "Thickness:", cx - 155, 94, LABEL_COLOR);
-        this.textRenderer.draw( "── Fill ──", cx + 5, 36, LABEL_COLOR);
+        this.textRenderer.draw( "Fill", cx + 5, 36, LABEL_COLOR);
         this.textRenderer.draw( "R", cx + 5,  50, RED_COLOR);
         this.textRenderer.draw( "G", cx + 41, 50, BLUE_COLOR);
         this.textRenderer.draw( "B", cx + 77, 50, GREEN_COLOR);

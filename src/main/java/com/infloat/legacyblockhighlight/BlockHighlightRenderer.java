@@ -32,13 +32,16 @@ public class BlockHighlightRenderer {
         double cy = camera.prevY + (camera.y - camera.prevY) * tickDelta;
         double cz = camera.prevZ + (camera.z - camera.prevZ) * tickDelta;
 
+        Box selectionBox = block.getSelectionBox(client.world, pos);
+        if (selectionBox == null) return;
+
         Box box = new Box(
-                pos.getX() - cx - 0.0001,
-                pos.getY() - cy - 0.0001,
-                pos.getZ() - cz - 0.0001,
-                pos.getX() - cx + 1.0001,
-                pos.getY() - cy + 1.0001,
-                pos.getZ() - cz + 1.0001
+                selectionBox.minX - cx - 0.0001,
+                selectionBox.minY - cy - 0.0001,
+                selectionBox.minZ - cz - 0.0001,
+                selectionBox.maxX - cx + 0.0001,
+                selectionBox.maxY - cy + 0.0001,
+                selectionBox.maxZ - cz + 0.0001
         );
 
         BlockHighlightConfig cfg = LegacyBlockHighlightMod.CONFIG;
@@ -48,7 +51,7 @@ public class BlockHighlightRenderer {
         GL11.glBlendFunc(GL11.GL_SRC_ALPHA, GL11.GL_ONE_MINUS_SRC_ALPHA);
         GL11.glDisable(GL11.GL_TEXTURE_2D);
         GL11.glDisable(GL11.GL_CULL_FACE);
-        if (cfg.xray) {
+        if (cfg.otb) {
             GL11.glDisable(GL11.GL_DEPTH_TEST);
         } else {
             GL11.glEnable(GL11.GL_DEPTH_TEST);
@@ -59,7 +62,7 @@ public class BlockHighlightRenderer {
             if (cfg.fillMode == FillMode.VOLUME) {
                 renderVolumeFill(box, cfg.fillRed, cfg.fillGreen, cfg.fillBlue, cfg.fillAlpha);
             } else {
-                renderSurfaceFill(box, hit.direction, cfg.fillRed, cfg.fillGreen, cfg.fillBlue, cfg.fillAlpha);
+                renderFaceFill(box, hit.direction, cfg.fillRed, cfg.fillGreen, cfg.fillBlue, cfg.fillAlpha);
             }
         }
 
@@ -185,7 +188,7 @@ public class BlockHighlightRenderer {
         tess.draw();
     }
 
-    private static void renderSurfaceFill(Box b, Direction side, float r, float g, float bl, float a) {
+    private static void renderFaceFill(Box b, Direction side, float r, float g, float bl, float a) {
         Tessellator tess = Tessellator.getInstance();
         BufferBuilder buf = tess.getBuffer();
         int ri = (int)(r * 255), gi = (int)(g * 255), bii = (int)(bl * 255), ai = (int)(a * 255);

@@ -19,7 +19,7 @@ public class WorldRendererMixin {
             cancellable = true
     )
     private void onDrawBlockOutline(PlayerEntity player, BlockHitResult hit, int mode, float tickDelta, CallbackInfo ci) {
-        if (mode != 0) return;
+        if (hit.type != BlockHitResult.Type.BLOCK) return;
         if (!LegacyBlockHighlightMod.CONFIG.enabled) return;
         ci.cancel();
         BlockHighlightRenderer.render(hit, tickDelta);
