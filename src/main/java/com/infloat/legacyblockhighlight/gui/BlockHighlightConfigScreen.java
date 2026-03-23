@@ -62,7 +62,7 @@ public class BlockHighlightConfigScreen extends Screen {
         outlineR = addField(ox,       oy, 30, toInt(cfg.outlineRed));
         outlineG = addField(ox + 36,  oy, 30, toInt(cfg.outlineGreen));
         outlineB = addField(ox + 72,  oy, 30, toInt(cfg.outlineBlue));
-        outlineA = addField(ox + 108, oy, 30, toInt(cfg.outlineAlpha));
+        outlineA = addField(ox + 108, oy, 30, toPercent(cfg.outlineAlpha));
 
         outlineThickness = addField(ox + 60, 88, 60, cfg.outlineThickness);
 
@@ -72,7 +72,7 @@ public class BlockHighlightConfigScreen extends Screen {
         fillR = addField(fx,       fy, 30, toInt(cfg.fillRed));
         fillG = addField(fx + 36,  fy, 30, toInt(cfg.fillGreen));
         fillB = addField(fx + 72,  fy, 30, toInt(cfg.fillBlue));
-        fillA = addField(fx + 108, fy, 30, toInt(cfg.fillAlpha));
+        fillA = addField(fx + 108, fy, 30, toPercent(cfg.fillAlpha));
 
         fillToggleBtn = new ButtonWidget(BTN_FILL_TOGGLE, fx, fy + 28, 75, 20,
                 "Fill: " + (cfg.fillEnabled ? "ON" : "OFF"));
@@ -196,17 +196,29 @@ public class BlockHighlightConfigScreen extends Screen {
         cfg.outlineRed   = clamp01(parseIntField(outlineR,    0)   / 255.0f);
         cfg.outlineGreen = clamp01(parseIntField(outlineG,    0)   / 255.0f);
         cfg.outlineBlue  = clamp01(parseIntField(outlineB,    0)   / 255.0f);
-        cfg.outlineAlpha = clamp01(parseIntField(outlineA,    255) / 255.0f);
+        cfg.outlineAlpha = clamp01(parseAlphaField(outlineA, 100) / 100.0f);
         cfg.outlineThickness = clampThickness(parseFloat(outlineThickness.getText(), 2.0f));
         cfg.fillRed   = clamp01(parseIntField(fillR, 255) / 255.0f);
         cfg.fillGreen = clamp01(parseIntField(fillG, 255) / 255.0f);
         cfg.fillBlue  = clamp01(parseIntField(fillB, 255) / 255.0f);
-        cfg.fillAlpha = clamp01(parseIntField(fillA,  76) / 255.0f);
+        cfg.fillAlpha = clamp01(parseAlphaField(fillA, 30) / 100.0f);
         cfg.save();
     }
 
     private static int toInt(float zeroToOne) {
         return Math.round(zeroToOne * 255);
+    }
+
+    private static int toPercent(float zeroToOne) {
+        return Math.round(zeroToOne * 100);
+    }
+
+    private static int parseAlphaField(TextFieldWidget field, int fallback) {
+        try {
+            return Math.max(0, Math.min(100, Integer.parseInt(field.getText().trim())));
+        } catch (NumberFormatException e) {
+            return fallback;
+        }
     }
 
     private static int parseIntField(TextFieldWidget field, int fallback) {
